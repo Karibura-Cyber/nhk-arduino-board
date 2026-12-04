@@ -1,0 +1,30 @@
+name=NightHawk Robotics (NHK) Boards
+version=1.0.0
+
+# This package borrows the core from esp32:esp32 (build.core=esp32:esp32).
+# The esp32 platform.txt points at its own tools with {runtime.platform.path}, which here
+# would be THIS package, so those lines are repeated below with the esp32 platform folder.
+nhk.esp32.path={build.core.path}/../..
+nhk.esp32.path.windows={build.core.path}\..\..
+
+tools.esptool_py.network_cmd=python3 "{nhk.esp32.path}/tools/espota.py" -r
+tools.esptool_py.network_cmd.windows="{nhk.esp32.path}\tools\espota.exe" -r
+tools.esp_ota.cmd=python3 "{nhk.esp32.path}/tools/espota.py" -r
+tools.esp_ota.cmd.windows="{nhk.esp32.path}\tools\espota.exe" -r
+tools.gen_esp32part.cmd=python3 "{nhk.esp32.path}/tools/gen_esp32part.py"
+tools.gen_esp32part.cmd.windows="{nhk.esp32.path}\tools\gen_esp32part.exe"
+tools.gen_insights_pkg.cmd=python3 "{nhk.esp32.path}"/tools/gen_insights_package.py
+tools.gen_insights_pkg.cmd.windows="{nhk.esp32.path}\tools\gen_insights_package.exe"
+recipe.hooks.prebuild.3.pattern=/usr/bin/env bash -c "[ -f "{build.path}"/partitions.csv ] || cp "{nhk.esp32.path}"/tools/partitions/{build.partitions}.csv "{build.path}"/partitions.csv"
+recipe.hooks.prebuild.3.pattern.windows=cmd /c if not exist "{build.path}\partitions.csv" COPY "{nhk.esp32.path}\tools\partitions\{build.partitions}.csv" "{build.path}\partitions.csv"
+recipe.hooks.objcopy.postobjcopy.3.pattern_args=--chip {build.mcu} merge-bin -o "{build.path}/{build.project_name}.merged.bin" --pad-to-size {build.flash_size} --flash-mode keep --flash-freq keep --flash-size keep {build.bootloader_addr} "{build.path}/{build.project_name}.bootloader.bin" 0x8000 "{build.path}/{build.project_name}.partitions.bin" 0xe000 "{nhk.esp32.path}/tools/partitions/boot_app0.bin" 0x10000 "{build.path}/{build.project_name}.bin"
+recipe.hooks.objcopy.postobjcopy.5.pattern=/usr/bin/env bash -c "cp -f '{nhk.esp32.path}/tools/partitions/boot_app0.bin' '{build.path}/boot_app0.bin'"
+recipe.hooks.objcopy.postobjcopy.5.pattern.windows=cmd /c copy /y "{nhk.esp32.path}\tools\partitions\boot_app0.bin" "{build.path}\boot_app0.bin"
+recipe.hooks.savehex.postsavehex.4.pattern=/usr/bin/env bash -c "{recipe.hooks.savehex.fqbn_to_dir} && cp -f '{nhk.esp32.path}/tools/partitions/boot_app0.bin' '{sketch_path}/build/'$FQBN_DIR'/boot_app0.bin' 2>/dev/null || true"
+recipe.hooks.savehex.postsavehex.4.pattern.windows=powershell -Command "{recipe.hooks.savehex.fqbn_to_dir}; Copy-Item -Force -ErrorAction SilentlyContinue '{nhk.esp32.path}\tools\partitions\boot_app0.bin' ($dest + '\boot_app0.bin')"
+debug.svd_file={nhk.esp32.path}/tools/ide-debug/svd/{build.mcu}.svd
+tools.esptool_py.upload.pattern_args=--chip {build.mcu} --port "{serial.port}" --baud {upload.speed} {upload.flags} --before default-reset --after hard-reset write-flash {upload.erase_cmd} -z --flash-mode keep --flash-freq keep --flash-size keep {build.bootloader_addr} "{build.path}/{build.project_name}.bootloader.bin" 0x8000 "{build.path}/{build.project_name}.partitions.bin" 0xe000 "{nhk.esp32.path}/tools/partitions/boot_app0.bin" 0x10000 "{build.path}/{build.project_name}.bin" {upload.extra_flags}
+tools.esptool_py.upload.flash_prefix=python3 "{nhk.esp32.path}/tools/flasher.py"
+tools.esptool_py.upload.flash_prefix.windows="{nhk.esp32.path}\tools\flasher.exe"
+tools.esptool_py_app_only.upload.flash_prefix=python3 "{nhk.esp32.path}/tools/flasher.py"
+tools.esptool_py_app_only.upload.flash_prefix.windows="{nhk.esp32.path}\tools\flasher.exe"

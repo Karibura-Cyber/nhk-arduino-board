@@ -1,0 +1,38 @@
+{
+    "packages":  [
+                     {
+                         "name":  "nhk",
+                         "maintainer":  "NightHawk Robotics (NHK)",
+                         "websiteURL":  "https://github.com/Karibura-Cyber/nhk-arduino-board",
+                         "help":  {
+                                      "online":  "https://github.com/Karibura-Cyber/nhk-arduino-board"
+                                  },
+                         "platforms":  [
+                                           {
+                                               "name":  "NightHawk Robotics (NHK) Boards",
+                                               "architecture":  "esp32",
+                                               "version":  "1.0.0",
+                                               "category":  "ESP32",
+                                               "help":  {
+                                                            "online":  "https://github.com/Karibura-Cyber/nhk-arduino-board"
+                                                        },
+                                               "url":  "https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/nhk-esp32-1.0.0.zip",
+                                               "archiveFileName":  "nhk-esp32-1.0.0.zip",
+                                               "checksum":  "SHA-256:459395aa547a3cabe68e17110c795b4c0316651e3da76af84061ca44e5f47d60",
+                                               "size":  "31966",
+                                               "boards":  [
+                                                              {
+                                                                  "name":  "Vitas32"
+                                                              }
+                                                          ],
+                                               "toolsDependencies":  [
+
+                                                                     ]
+                                           }
+                                       ],
+                         "tools":  [
+
+                                   ]
+                     }
+                 ]
+}
