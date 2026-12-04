@@ -11,15 +11,15 @@
                                            {
                                                "name":  "NHK Board",
                                                "architecture":  "esp32",
-                                               "version":  "1.0.1",
+                                               "version":  "1.0.2",
                                                "category":  "ESP32",
                                                "help":  {
                                                             "online":  "https://github.com/Karibura-Cyber/nhk-arduino-board"
                                                         },
-                                               "url":  "https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/nhk-esp32-1.0.1.zip",
-                                               "archiveFileName":  "nhk-esp32-1.0.1.zip",
-                                               "checksum":  "SHA-256:f512e6cc92409b0f9e6d46270789df92452168458ccdc08a1ef3221f6ec04e21",
-                                               "size":  "31942",
+                                               "url":  "https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/nhk-esp32-1.0.2.zip",
+                                               "archiveFileName":  "nhk-esp32-1.0.2.zip",
+                                               "checksum":  "SHA-256:4fad3c184f7cc90585c2f77a1867c7ea15023193b843756c69867e4a58d8d342",
+                                               "size":  "34038",
                                                "boards":  [
                                                               {
                                                                   "name":  "Vitas32"

@@ -1,5 +1,5 @@
 name=NHK Board
-version=1.0.1
+version=1.0.2
 
 # This package borrows the core from esp32:esp32 (build.core=esp32:esp32).
 # The esp32 platform.txt points at its own tools with {runtime.platform.path}, which here

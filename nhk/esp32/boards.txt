@@ -32,6 +32,7 @@ menu.SLOW_CLK_TPYE=Slow Clk Type(only for LoRaWAN)
 menu.einksize=E-Ink Display Size
 menu.NetworkLogLevel=Network Log Level
 menu.DisplayModel=Display Model
+menu.BootSplash=Boot Splash
 
 ##############################################################
 
@@ -67,7 +68,8 @@ vitas32.build.flash_mode=dio
 vitas32.build.boot=qio
 vitas32.build.boot_freq=80m
 vitas32.build.partitions=default_8MB
-vitas32.build.defines=-DBOARD_HAS_PSRAM
+vitas32.build.splash=-DVITAS32_SPLASH_MS=1500
+vitas32.build.defines=-DBOARD_HAS_PSRAM {build.splash}
 vitas32.build.loop_core=
 vitas32.build.event_core=
 vitas32.build.psram_type=opi
@@ -86,13 +88,13 @@ vitas32.menu.JTAGAdapter.bridge.build.openocdscript=esp32s3-bridge.cfg
 vitas32.menu.JTAGAdapter.bridge.build.copy_jtag_files=1
 
 vitas32.menu.PSRAM.opi=OPI PSRAM
-vitas32.menu.PSRAM.opi.build.defines=-DBOARD_HAS_PSRAM
+vitas32.menu.PSRAM.opi.build.defines=-DBOARD_HAS_PSRAM {build.splash}
 vitas32.menu.PSRAM.opi.build.psram_type=opi
 vitas32.menu.PSRAM.disabled=Disabled
-vitas32.menu.PSRAM.disabled.build.defines=
+vitas32.menu.PSRAM.disabled.build.defines={build.splash}
 vitas32.menu.PSRAM.disabled.build.psram_type=qspi
 vitas32.menu.PSRAM.enabled=QSPI PSRAM
-vitas32.menu.PSRAM.enabled.build.defines=-DBOARD_HAS_PSRAM
+vitas32.menu.PSRAM.enabled.build.defines=-DBOARD_HAS_PSRAM {build.splash}
 vitas32.menu.PSRAM.enabled.build.psram_type=qspi
 
 vitas32.menu.FlashMode.qio=QIO 80MHz
@@ -282,3 +284,10 @@ vitas32.menu.ZigbeeMode.default.build.zigbee_libs=
 vitas32.menu.ZigbeeMode.zczr=Zigbee ZCZR (coordinator/router)
 vitas32.menu.ZigbeeMode.zczr.build.zigbee_mode=-DZIGBEE_MODE_ZCZR
 vitas32.menu.ZigbeeMode.zczr.build.zigbee_libs=-lesp_zb_api.zczr -lzboss_stack.zczr -lzboss_port.remote
+
+vitas32.menu.BootSplash.normal=Enabled (1.5 s)
+vitas32.menu.BootSplash.normal.build.splash=-DVITAS32_SPLASH_MS=1500
+vitas32.menu.BootSplash.short=Short (0.5 s)
+vitas32.menu.BootSplash.short.build.splash=-DVITAS32_SPLASH_MS=500
+vitas32.menu.BootSplash.off=Disabled
+vitas32.menu.BootSplash.off.build.splash=-DVITAS32_SPLASH_MS=0
