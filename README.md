@@ -17,10 +17,11 @@ Vitas32 = ESP32-S3 N8R8 with these defaults (all still changeable in the Tools m
 Board define: `ARDUINO_VITAS32`. `Wire.begin()` defaults to the OLED pins (SDA 10, SCL 21).
 There is no `LED_BUILTIN`: GPIO 48 is servo 5.
 
-Boot splash: on every power on, RESET or `ESP.restart()` the board shows "Vitas32" with a progress
-bar, then clears the screen and starts the sketch. This works with any sketch (even without the
-vitas32 library). Tools > Boot Splash: Enabled (1.5 s) / Short (0.5 s) / Disabled. It is skipped
-after deep sleep wake-up and when no OLED is connected (code: `nhk/esp32/variants/vitas32/variant.cpp`).
+Boot splash: on every power on, RESET or `ESP.restart()` the board shows "Vitas32" on the OLED,
+then clears the screen and starts the sketch. This works with any sketch (even without the
+vitas32 library). Tools > Boot Splash: Enabled (1.5 s) / Short (0.5 s) / Disabled (clear screen only).
+The screen is cleared at every boot in all three modes. Skipped after deep sleep wake-up and when
+no OLED is connected (code: `nhk/esp32/variants/vitas32/variant.cpp`).
 
 ## Prerequisite
 Boards Manager does **not** install it for you: first install **esp32 by Espressif Systems 3.3.10**

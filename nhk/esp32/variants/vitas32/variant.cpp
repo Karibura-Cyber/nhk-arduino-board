@@ -1,10 +1,11 @@
 // Vitas32 boot splash.
 // initVariant() is called by the esp32 core on every boot (power on, RESET button,
-// ESP.restart(), after upload), before setup(). It shows "Vitas32" on the OLED with a
-// short progress bar, then clears the screen and hands the I2C bus back to the sketch.
+// ESP.restart(), after upload), before setup(). It shows "Vitas32" on the OLED, then
+// clears the screen (left on, blank) and hands the I2C bus back to the sketch.
 //
-// Tools > Boot Splash chooses how long it shows (or turns it off): VITAS32_SPLASH_MS.
-// It is skipped when waking from deep sleep, and when no OLED answers on the bus.
+// Tools > Boot Splash sets how long the name shows: VITAS32_SPLASH_MS. With 0 (Disabled)
+// the screen is only cleared, so text from the previous program never stays after a reset.
+// Skipped when waking from deep sleep, and when no OLED answers on the bus.
 
 #include "Arduino.h"
 #include "esp32-hal-i2c.h"
@@ -71,7 +72,6 @@ void flush(uint8_t addr) {
 }
 
 void splash() {
-#if VITAS32_SPLASH_MS > 0
   if (esp_reset_reason() == ESP_RST_DEEPSLEEP) return;
   if (i2cIsInit(kI2C)) return;                     // someone else already owns the bus
   if (i2cInit(kI2C, VITAS32_OLED_SDA, VITAS32_OLED_SCL, 400000) != ESP_OK) return;
@@ -87,37 +87,25 @@ void splash() {
                             0x20, 0x00, 0xA1, 0xC8, 0xDA, 0x12, 0x81, 0xCF, 0xD9, 0xF1,
                             0xDB, 0x40, 0xA4, 0xA6};
     cmds(addr, init, sizeof(init));
+    const uint8_t on[] = {0xAF};
 
+#if VITAS32_SPLASH_MS > 0
     // "Vitas32" at 3x size, centered: 7 chars x 18 px - 3 = 123 px wide, 21 px high
     memset(buf, 0, sizeof(buf));
     const char *name = "Vitas32";
-    const int s = 3, w = 7 * 6 * s - s, x0 = (kW - w) / 2, y0 = 12;
+    const int s = 3, w = 7 * 6 * s - s, x0 = (kW - w) / 2, y0 = (kH - 7 * s) / 2;
     for (int i = 0; name[i]; i++) glyph(x0 + i * 6 * s, y0, name[i], s);
-
-    // progress bar frame
-    const int bx = 14, by = 46, bw = kW - 28, bh = 7;
-    box(bx, by, bw, 1); box(bx, by + bh - 1, bw, 1);
-    box(bx, by, 1, bh); box(bx + bw - 1, by, 1, bh);
     flush(addr);
-    const uint8_t on[] = {0xAF};
     cmds(addr, on, 1);
+    delay(VITAS32_SPLASH_MS);
+#endif
 
-    // fill the bar over VITAS32_SPLASH_MS
-    const int steps = 20;
-    for (int k = 1; k <= steps; k++) {
-      box(bx + 2, by + 2, (bw - 4) * k / steps, bh - 4);
-      flush(addr);
-      delay(VITAS32_SPLASH_MS / steps);
-    }
-
-    // clear and switch the display off; the sketch (or oled.begin()) turns it on again
+    // always finish with a clear screen (display on, blank)
     memset(buf, 0, sizeof(buf));
     flush(addr);
-    const uint8_t off[] = {0xAE};
-    cmds(addr, off, 1);
+    cmds(addr, on, 1);
   }
   i2cDeinit(kI2C);                                 // give the bus back, Wire.begin() works as usual
-#endif
 }
 
 }  // namespace

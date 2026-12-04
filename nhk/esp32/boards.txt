@@ -289,5 +289,5 @@ vitas32.menu.BootSplash.normal=Enabled (1.5 s)
 vitas32.menu.BootSplash.normal.build.splash=-DVITAS32_SPLASH_MS=1500
 vitas32.menu.BootSplash.short=Short (0.5 s)
 vitas32.menu.BootSplash.short.build.splash=-DVITAS32_SPLASH_MS=500
-vitas32.menu.BootSplash.off=Disabled
+vitas32.menu.BootSplash.off=Disabled (clear screen only)
 vitas32.menu.BootSplash.off.build.splash=-DVITAS32_SPLASH_MS=0
