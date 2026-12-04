@@ -2,24 +2,24 @@
     "packages":  [
                      {
                          "name":  "nhk",
-                         "maintainer":  "NightHawk Robotics (NHK)",
+                         "maintainer":  "NightHawk Robotics",
                          "websiteURL":  "https://github.com/Karibura-Cyber/nhk-arduino-board",
                          "help":  {
                                       "online":  "https://github.com/Karibura-Cyber/nhk-arduino-board"
                                   },
                          "platforms":  [
                                            {
-                                               "name":  "NightHawk Robotics (NHK) Boards",
+                                               "name":  "NHK Board",
                                                "architecture":  "esp32",
-                                               "version":  "1.0.0",
+                                               "version":  "1.0.1",
                                                "category":  "ESP32",
                                                "help":  {
                                                             "online":  "https://github.com/Karibura-Cyber/nhk-arduino-board"
                                                         },
-                                               "url":  "https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/nhk-esp32-1.0.0.zip",
-                                               "archiveFileName":  "nhk-esp32-1.0.0.zip",
-                                               "checksum":  "SHA-256:459395aa547a3cabe68e17110c795b4c0316651e3da76af84061ca44e5f47d60",
-                                               "size":  "31966",
+                                               "url":  "https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/nhk-esp32-1.0.1.zip",
+                                               "archiveFileName":  "nhk-esp32-1.0.1.zip",
+                                               "checksum":  "SHA-256:f512e6cc92409b0f9e6d46270789df92452168458ccdc08a1ef3221f6ec04e21",
+                                               "size":  "31942",
                                                "boards":  [
                                                               {
                                                                   "name":  "Vitas32"

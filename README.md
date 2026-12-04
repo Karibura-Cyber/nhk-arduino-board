@@ -1,6 +1,6 @@
-# NightHawk Robotics (NHK) Boards - Arduino board package
+# NHK Board by NightHawk Robotics - Arduino board package
 
-Adds **Tools > Board > NightHawk Robotics (NHK) Boards > Vitas32** to the Arduino IDE, installed from
+Adds **Tools > Board > NHK Board > Vitas32** to the Arduino IDE, installed from
 Boards Manager. It ships the `vitas32` library and examples, so nothing else needs installing.
 
 Vitas32 = ESP32-S3 N8R8 with these defaults (all still changeable in the Tools menu):
@@ -26,8 +26,8 @@ Boards Manager does **not** install it for you: first install **esp32 by Espress
    ```
    https://raw.githubusercontent.com/Karibura-Cyber/nhk-arduino-board/main/dist/package_nhk_index.json
    ```
-2. Tools > Board > Boards Manager > search **NightHawk** > Install.
-3. Tools > Board > NightHawk Robotics (NHK) Boards > **Vitas32**. Examples: File > Examples > vitas32.
+2. Tools > Board > Boards Manager > search **NHK Board** > Install.
+3. Tools > Board > NHK Board > **Vitas32**. Examples: File > Examples > vitas32.
 
 ## Releasing a new version
 1. Edit `nhk/esp32/platform.txt` `version=` (e.g. 1.0.1). Library changes go in `../vitas32/` if you have

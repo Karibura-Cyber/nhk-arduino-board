@@ -1,4 +1,4 @@
-# Builds the NightHawk Robotics (NHK) board package for Arduino Boards Manager.
+# Builds the "NHK Board" package (by NightHawk Robotics) for Arduino Boards Manager.
 #   powershell -ExecutionPolicy Bypass -File build.ps1                                   (GitHub URLs)
 #   powershell -ExecutionPolicy Bypass -File build.ps1 -BaseUrl http://localhost:8000    (local test, with serve.ps1)
 # Output: dist\nhk-esp32-<version>.zip and dist\package_nhk_index.json - then commit and push.
@@ -57,12 +57,12 @@ $index = [ordered]@{
   packages = @(
     [ordered]@{
       name       = "nhk"
-      maintainer = "NightHawk Robotics (NHK)"
+      maintainer = "NightHawk Robotics"
       websiteURL = $Website
       help       = [ordered]@{ online = $Website }
       platforms  = @(
         [ordered]@{
-          name             = "NightHawk Robotics (NHK) Boards"
+          name             = "NHK Board"
           architecture     = "esp32"
           version          = $version
           category         = "ESP32"

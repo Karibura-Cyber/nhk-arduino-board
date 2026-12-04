@@ -3,8 +3,8 @@ Robot helper library for ESP32-S3 (N8R8): motors, servos, analog/digital inputs,
 and easy multitasking on both CPU cores.
 
 ## Install
-Easiest: install the "NightHawk Robotics (NHK) Boards" package in Boards Manager and pick
-Tools > Board > NightHawk Robotics (NHK) Boards > Vitas32. This library and its examples come with it
+Easiest: install "NHK Board by NightHawk Robotics" in Boards Manager and pick
+Tools > Board > NHK Board > Vitas32. This library and its examples come with it
 (File > Examples > vitas32), and Flash 8MB, PSRAM OPI and USB CDC On Boot are already set.
 
 Without the board package: Sketch > Include Library > Add .ZIP Library... > select vitas32.zip, then use

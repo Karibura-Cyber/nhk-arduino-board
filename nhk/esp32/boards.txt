@@ -1,4 +1,4 @@
-# NightHawk Robotics (NHK) boards - generated from esp32 3.3.10 "ESP32S3 Dev Module"
+# NHK Board by NightHawk Robotics - generated from esp32 3.3.10 "ESP32S3 Dev Module"
 
 menu.UploadSpeed=Upload Speed
 menu.USBMode=USB Mode
